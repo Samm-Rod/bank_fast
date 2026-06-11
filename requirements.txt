@@ -8,3 +8,4 @@ pyjwt
 pyjwt[crypto]
 pwdlib[argon2]
 python-multipart
+email-validator

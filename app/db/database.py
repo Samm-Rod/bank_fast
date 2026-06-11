@@ -15,7 +15,7 @@ engine = create_engine(DATABASE_URL, echo=True)
 SessionLocal = sessionmaker(
     autocommit=False,
     autoflush=False,
-    bing=engine
+    bind=engine
 )
 
 
