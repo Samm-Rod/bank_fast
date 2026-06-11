@@ -1,0 +1,49 @@
+# === Python Caches & Bytecode ===
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# === Virtual Environments ===
+.venv/
+venv/
+env/
+ENV/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# === Environment Variables & Secrets ===
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# === Databases (Local Development) ===
+*.db
+*.sqlite
+*.sqlite3
+
+# === IDEs and Editors ===
+.vscode/
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# === OS Generated Files ===
+.DS_Store
+Thumbs.db
+
+# === Testing & Coverage ===
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+nosetests.xml
