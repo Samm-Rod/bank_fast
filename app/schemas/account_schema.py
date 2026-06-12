@@ -30,6 +30,13 @@ class TransferRequest(BaseModel):
     destination_account_number: str
     amount: Decimal = Field(gt=0)
 
+class TransferResponse(BaseModel):
+    source_account_number: str
+    destination_account_number: str
+    amount: Decimal
+    source_balance: Decimal  # saldo após a transferência
+
+    model_config = {"from_attributes": False}  # não vem direto do SQLAlchemy
 
 
 
