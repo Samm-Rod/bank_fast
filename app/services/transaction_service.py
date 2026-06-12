@@ -31,7 +31,7 @@ class TransactionService:
         return transaction 
 
 
-    # 
+    # Extrato da conta - Retorna todas as transações de entrada e saída
     @staticmethod
     def get_account_statement(
         db: Session, 

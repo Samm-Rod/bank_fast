@@ -3,6 +3,7 @@ from fastapi import HTTPException
 
 from sqlalchemy.orm import Session 
 from app.models.account import Account, AccountStatus
+from app.models.user import User
 from app.models.transactions import TransactionType
 from app.services.transaction_service import TransactionService
 import random 
@@ -14,9 +15,9 @@ class AccountService:
     def create_account(db: Session, user_id: int):
         account = Account(
             user_id=user_id,
-            account_number=_generate_account_number(),
+            account_number=AccountService._generate_account_number(),
             balance=0, 
-            status="active"
+            status=AccountStatus.ACTIVE
         )
 
         db.add(account)
@@ -24,8 +25,23 @@ class AccountService:
         db.refresh(account)
         return account 
     
+    @staticmethod
     def _generate_account_number():
         return str(random.randint(10000000, 99999999))
+    
+
+    # Busca dados do usuário 
+    @staticmethod
+    def get_my_data(db: Session, user_id: int):
+        account = db.query(Account).filter(Account.user_id == user_id).first()
+        if not account:
+            raise HTTPException(status_code=404, detail="User not found!")
+        return account 
+
+    # Usará quando tiver o JWT, trocar por user_id
+    # @staticmethod
+    # def get_my_data(db: Session, current_user: User):
+    #     return current_user  # já vem do token, só retorna
     
 
     # Deposit in account 
@@ -108,6 +124,7 @@ class AccountService:
             db=db,
             amount=amount,
             transaction_type=TransactionType.TRANSFER,
+            source_account_id=account.id,
             destination_account_id=account.id,
             description="Transferência"
         )
@@ -120,7 +137,14 @@ class AccountService:
         db.commit()
         db.refresh(account)
         db.refresh(dest_account)
-        return account 
+
+
+        return {
+            "source_account_number": account.account_number,
+            "destination_account_number": dest_account.account_number,
+            "amount": amount,
+            "source_balance": account.balance
+        }
 
 
 
