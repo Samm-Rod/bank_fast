@@ -72,6 +72,12 @@ Acesse a documentação interativa em: [http://localhost:8000/docs](http://local
 docker-compose up --build
 ```
 
+## Para interromer e remover o docker compose 
+```bash 
+  docker compose down
+  docker rmi bank_fast-bank_fast:latest postgres:17
+```
+
 ---
 
 ## 📌 Endpoints
